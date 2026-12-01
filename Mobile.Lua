@@ -469,7 +469,7 @@ local function blockActivate()
 		while true do
 			pcall(function() if IsolatedBlock then IsolatedBlock:FireServer() end end)
 			pcall(function() end)
-			task.wait(1.012)
+			task.wait(2.5)
 		end
 	end)
 end
