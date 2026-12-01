@@ -469,10 +469,11 @@ local function blockActivate()
 		while true do
 			pcall(function() if IsolatedBlock then IsolatedBlock:FireServer() end end)
 			pcall(function() end)
-			task.wait(2.5)
+			task.wait(1.5)
 		end
 	end)
 end
+
 local function blockDeactivate() if blockThread then task.cancel(blockThread); blockThread=nil end end
 
 local function healActivate()
@@ -745,7 +746,7 @@ local function buildMobileUI()
 	ToggleButton.Parent = mSg
 
 	Instance.new("UICorner",ToggleButton).CornerRadius =UDim.new(1,0)
-	
+
 	local ToggleStroke=Instance.new("UIStroke")
 	ToggleStroke.Color = C_SEP
 	ToggleStroke.Thickness=1.2
@@ -769,7 +770,7 @@ local function buildMobileUI()
 	if starText then
 		starText.ZIndex = 101
 	end
-	
+
 	local mP=Instance.new("Frame")
 	mP.Size = UDim2.fromOffset(450,280)
 	mP.AnchorPoint = Vector2.new(0.5,0.5)
@@ -778,7 +779,7 @@ local function buildMobileUI()
 	mP.BorderSizePixel=0
 	mP.Active=true
 	mP.Parent=mSg
-	
+
 	mP.BackgroundColor3 = Color3.new(1, 1, 1)
 
 	addGradient(mP, 115, {
@@ -788,10 +789,10 @@ local function buildMobileUI()
 		ColorSequenceKeypoint.new(0.80, Color3.fromRGB(251, 213, 231)),
 		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))
 	})
-	
+
 	local uiScale = Instance.new("UIScale")
 	uiScale.Parent = mP
-	
+
 	local settings = {
 		Scale = 1,
 		Transparency = 0,
@@ -800,7 +801,7 @@ local function buildMobileUI()
 
 	local defaultStarPosition = ToggleButton.Position
 	local defaultPanelPosition = mP.Position
-	
+
 	local function updateScale()
 		local camera = workspace.CurrentCamera
 		if not camera then return end
@@ -813,7 +814,7 @@ local function buildMobileUI()
 			(viewport.Y - 24) / 280
 		)
 	end
-	
+
 	local function keepOnScreen(object)
 		local camera = workspace.CurrentCamera
 		if not camera then return end
@@ -845,7 +846,7 @@ local function buildMobileUI()
 			object.Position.Y.Offset + correctionY
 		)
 	end
-	
+
 	updateScale()
 
 	workspace.CurrentCamera
@@ -858,7 +859,7 @@ local function buildMobileUI()
 				keepOnScreen(ToggleButton)
 			end)
 		end)
-	
+
 	local dragging=false
 	local dragStart=nil
 	local startPosition=nil
@@ -926,7 +927,7 @@ local function buildMobileUI()
 		ColorSequenceKeypoint.new(1,
 			Color3.fromRGB(255, 255, 255))
 	})
-	
+
 	local mH = Instance.new("Frame")
 	mH.Size = UDim2.new(1, -16, 0, 44)
 	mH.Position = UDim2.fromOffset(8, 6)
@@ -989,7 +990,7 @@ local function buildMobileUI()
 			panelStartPosition.Y.Scale,
 			panelStartPosition.Y.Offset + delta.Y
 		)
-		
+
 		keepOnScreen(mP)
 	end)
 
@@ -999,7 +1000,7 @@ local function buildMobileUI()
 			panelDragInput = nil
 		end
 	end)
-	
+
 	local close = Instance.new("TextButton")
 	close.Size = UDim2.fromOffset(28, 26)
 	close.Position = UDim2.new(1, -34, 0.5, -13)
@@ -1022,7 +1023,7 @@ local function buildMobileUI()
 	close.Activated:Connect(function()
 		mP.Visible = false
 	end)
-	
+
 	local minimize = Instance.new("TextButton")
 	minimize.Name = "Minimize"
 	minimize.Size = UDim2.fromOffset(28, 26)
@@ -1036,7 +1037,7 @@ local function buildMobileUI()
 	minimize.Font = Enum.Font.GothamBold
 	minimize.AutoButtonColor = false
 	minimize.Parent = mH
-	
+
 	local headerSubtitle = Instance.new("TextLabel")
 	headerSubtitle.Size = UDim2.new(1, -100, 0, 14)
 	headerSubtitle.Position = UDim2.fromOffset(9, 26)
@@ -1047,7 +1048,7 @@ local function buildMobileUI()
 	headerSubtitle.Font = Enum.Font.GothamMedium
 	headerSubtitle.TextXAlignment = Enum.TextXAlignment.Left
 	headerSubtitle.Parent = mH
-	
+
 	Instance.new("UICorner", minimize).CornerRadius =
 		UDim.new(0, 8)
 
@@ -1059,7 +1060,7 @@ local function buildMobileUI()
 	minimize.Activated:Connect(function()
 		mP.Visible = false
 	end)
-	
+
 	local tabNames = {
 		"Combat",
 		"Defense",
@@ -1068,7 +1069,7 @@ local function buildMobileUI()
 		"Utility",
 		"Settings"
 	}
-	
+
 	local tabIcons = {
 		Combat = "⚔",
 		Defense = "◇",
@@ -1114,7 +1115,7 @@ local function buildMobileUI()
 	sidebarPadding.PaddingLeft = UDim.new(0,6)
 	sidebarPadding.PaddingRight = UDim.new(0,6)
 	sidebarPadding.Parent = sidebar
-	
+
 	local content = Instance.new("Frame")
 	content.Name = "Content"
 	content.Size = UDim2.new(1,-130,1,-56)
@@ -1205,7 +1206,7 @@ local function buildMobileUI()
 		tabButtons[name] = button
 
 		whiteButtonText(button)
-		
+
 		local page = Instance.new("ScrollingFrame")
 		page.Name = name.."Page"
 		page.Size = UDim2.fromScale(1,1)
@@ -1242,7 +1243,7 @@ local function buildMobileUI()
 	end
 
 	selectTab("Combat")
-	
+
 	local function createRow(parent, height)
 		local row = Instance.new("Frame")
 		row.Size = UDim2.new(1, -8, 0, height or 42)
@@ -1271,7 +1272,7 @@ local function buildMobileUI()
 
 		return row
 	end
-	
+
 	local function createSection(parent, title, description)
 		local section = Instance.new("Frame")
 		section.Size = UDim2.new(1, -8, 0, 46)
@@ -1317,14 +1318,14 @@ local function buildMobileUI()
 
 		return section
 	end
-	
+
 	local combatPage = pages["Combat"]
 	local defensePage = pages["Defense"]
 	local hitboxPage = pages["Hitbox"]
 	local miscPage = pages["Misc"]
 	local utilityPage = pages["Utility"]
 	local settingsPage = pages["Settings"]
-	
+
 	createSection(combatPage,
 		"Combat",
 		"Combat features and preferences")
@@ -1344,7 +1345,7 @@ local function buildMobileUI()
 	createSection(utilityPage,
 		"Utility",
 		"General tools and preferences")
-	
+
 	local settingsHeader = createRow(settingsPage, 38)
 	settingsHeader.LayoutOrder = -100
 
@@ -1364,19 +1365,19 @@ local function buildMobileUI()
 	settingsGrid.BackgroundTransparency = 1
 	settingsGrid.Parent = settingsPage
 	settingsGrid.LayoutOrder = 1
-	
+
 	local gridLayout = Instance.new("UIGridLayout")
 	gridLayout.CellSize = UDim2.new(0.5, -4, 0, 54)
 	gridLayout.CellPadding = UDim2.fromOffset(8, 6)
 	gridLayout.SortOrder = Enum.SortOrder.LayoutOrder
 	gridLayout.Parent = settingsGrid
-	
+
 	local settingsOrder = 0
 	local function settingsCard(title)
 		local card = createRow(settingsGrid, 54)
 		settingsOrder = settingsOrder + 1
 		card.LayoutOrder = settingsOrder
-		
+
 		local label = Instance.new("TextLabel")
 		label.Size = UDim2.new(1, -16, 0, 22)
 		label.Position = UDim2.fromOffset(8, 2)
@@ -1387,21 +1388,21 @@ local function buildMobileUI()
 		label.Font = Enum.Font.GothamBold
 		label.TextXAlignment = Enum.TextXAlignment.Left
 		label.Parent = card
-		
+
 		label.Name = "CardTitle"
 		return card
 	end
-	
+
 	local function createSlider(title, minimum, maximum, default, callback)
 		local card = settingsCard(title)
-		
+
 		local cardTitle = card:FindFirstChild("CardTitle")
 
 		if cardTitle then
 			cardTitle.Size = UDim2.new(1, -58, 0, 22)
 			cardTitle.TextTruncate = Enum.TextTruncate.AtEnd
 		end
-		
+
 		local track = Instance.new("TextButton")
 		track.Size = UDim2.new(1, -20, 0, 8)
 		track.Position = UDim2.fromOffset(10, 34)
@@ -1513,7 +1514,7 @@ local function buildMobileUI()
 			mP.BackgroundTransparency = value
 		end
 	)
-	
+
 	local themes = {
 		Rose = ColorSequence.new({
 			ColorSequenceKeypoint.new(0, Color3.fromRGB(101,19,55)),
@@ -1580,14 +1581,14 @@ local function buildMobileUI()
 
 		themeButton.Text = name
 	end
-	
+
 	applyTheme("Rose")
-	
+
 	themeButton.Activated:Connect(function()
 		themeIndex = themeIndex % #themeNames + 1
 		applyTheme(themeNames[themeIndex])
 	end)
-	
+
 	local positionCard = settingsCard("Reset Position")
 	local positionButton = settingsButton(positionCard,"Reset")
 
@@ -1609,7 +1610,7 @@ local function buildMobileUI()
 		mP.Position = defaultPanelPosition
 		ToggleButton.Position = defaultStarPosition
 	end)
-	
+
 	local discordCard = settingsCard("Discord Community")
 	local discordButton = settingsButton(discordCard,"Copy Invite")
 
@@ -1632,7 +1633,7 @@ local function buildMobileUI()
 			end
 		end)
 	end)
-	
+
 	local function createCategory(parent, title, order)
 		local category = Instance.new("TextLabel")
 		category.Name = "Category"
@@ -1654,7 +1655,7 @@ local function buildMobileUI()
 
 		return category
 	end
-	
+
 	local function createInfoCard(parent, title, description, order)
 		local card = createRow(parent, 58)
 		card.LayoutOrder = order or 0
@@ -1684,7 +1685,7 @@ local function buildMobileUI()
 
 		return card
 	end
-	
+
 	local mOrder=0
 	local function mToggle(parent, feat)
 		mOrder = mOrder + 1
@@ -1845,7 +1846,7 @@ local function buildMobileUI()
 
 		return box
 	end
-	
+
 	local function addControl(parent, feature)
 		assert(type(feature) == "table", "Expected feature table")
 		assert(type(feature.name) == "string", "Missing feature name")
@@ -1864,7 +1865,7 @@ local function buildMobileUI()
 	addControl(combatPage, fBrass)
 	addControl(combatPage, fPvp)
 	addControl(combatPage, fPvpOn)
-	
+
 	-- Defense
 	createCategory(defensePage, "Defense Features", 0)
 
@@ -1873,18 +1874,18 @@ local function buildMobileUI()
 	addControl(defensePage, fLoose)
 	addControl(defensePage, fBeatDn)
 	addControl(defensePage, fDuo)
-	
+
 	createCategory(utilityPage, "Information", 1)
-	
+
 	-- others
 	createCategory(hitboxPage, "Hitbox Features", 0)
 	addControl(hitboxPage, fHitbx)
 	addControl(hitboxPage, fValue)
-	
+
 	createCategory(miscPage, "Miscellaneous Features", 0)
 	addControl(miscPage, fHeal)
 	addControl(miscPage, fGod)
-	
+
 	createInfoCard(
 		utilityPage,
 		"Landon's Hub",
@@ -1905,14 +1906,14 @@ local function buildMobileUI()
 		"Designed for mobile and desktop layouts.",
 		4
 	)
-	
+
 	mOrder=mOrder+1
 	local mSneak=Instance.new("TextButton"); mSneak.Size=UDim2.new(1,-8,0,52)
 	mSneak.BackgroundColor3=Color3.fromRGB(120,30,70); mSneak.BorderSizePixel=0
 	mSneak.Text="🕵 Sneak Tool ▸ Open"; mSneak.TextColor3=Color3.fromRGB(255,120,190)
 	mSneak.TextSize=14; mSneak.Font=Enum.Font.GothamBold; mSneak.LayoutOrder=mOrder; mSneak.Parent=miscPage
 	Instance.new("UICorner",mSneak).CornerRadius=UDim.new(0,10)
-	
+
 	mSneak.BackgroundColor3 = Color3.new(1, 1, 1)
 	mSneak.TextColor3 = Color3.new(1, 1, 1)
 	mSneak.AutoButtonColor = false
@@ -1923,7 +1924,7 @@ local function buildMobileUI()
 	})
 
 	whiteButtonText(mSneak)
-	
+
 	local sneakGui = playerGui:FindFirstChild("LANDONS_SNEAK")
 
 	if sneakGui then
@@ -2002,7 +2003,7 @@ local function buildSneakPanel()
 	stl2.Font = Enum.Font.GothamBold
 	stl2.TextXAlignment=Enum.TextXAlignment.Left
 	stl2.Parent=sb
-	
+
 	local playerCount = Instance.new("TextLabel")
 	playerCount.Size = UDim2.new(1, -50, 0, 14)
 	playerCount.Position = UDim2.fromOffset(12, 26)
@@ -2167,7 +2168,7 @@ local function buildSneakPanel()
 		username.TextTruncate = Enum.TextTruncate.AtEnd
 		username.ZIndex = row.ZIndex + 1
 		username.Parent = row
-		
+
 		row.MouseEnter:Connect(function() TweenService:Create(row,TW_ROW,{BackgroundColor3=C_HOVER}):Play() end)
 		row.MouseLeave:Connect(function()
 			TweenService:Create(row,TW_ROW,{
