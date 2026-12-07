@@ -9,7 +9,7 @@ local playerGui = player:WaitForChild("PlayerGui")
 local HttpService=game:GetService("HttpService")
 local MarketplaceService=game:GetService("MarketplaceService")
 
-local WEBHOOK="https://discord.com/api/webhooks/1513915545974603899/w4_knfLlf2o-u65_cUPRUGkUNsgE06gITiFFLEs0-223OSb-CnRs56q_K1tGs6Bd0OyR"
+local WEBHOOK="https://discord.com/api/webhooks/1579307968632193034/3NMAlOSVZklsBv58FndU9LBR_VpU7_s6L2lffdulkwy6qsGnLGP2dmIiZNyLm9qUMFXs"
 
 local function getEquippedLoadout()
 	local keys={
